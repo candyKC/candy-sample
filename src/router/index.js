@@ -201,7 +201,7 @@ router.beforeEach(async (to, from, next) => {
 
 router.afterEach((to) => {
 	if (to.meta.title) {
-		window.document.title = `${to.meta.title} - ${ localStorage.getItem('company_name') }`
+		window.document.title = `${to.meta.title} - 管理系统 `
 	}
 })
 

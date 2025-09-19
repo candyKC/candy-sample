@@ -13,25 +13,19 @@
 
         <!-- 菜单折叠按钮 -->
         <div class="logo">
-          <img :src="userStore.init_option?.config?.logo">
+          <img v-if="userStore.init_option?.config?.logo" :src="userStore.init_option?.config?.logo" alt="Logo">
+          <span v-else class="logo-text">通用管理系统</span>
         </div>
 
 
       </div>
       <div class="header-right">
-        <el-button type="primary" size="small" title="切回管理员" @click="handleSwitchAdmin"
-          v-if="userStore.init_option.old_eid">
-          <el-icon>
-            <Switch />
-          </el-icon>
-          切回管理员
-        </el-button>
         <!-- 布局切换按钮 -->
         <LayoutSwitch />
         <!-- 主题切换按钮 -->
         <ThemeSwitch />
         <!-- 字体大小切换按钮 -->
-        <!-- <FontSizeSwitch /> -->
+        <FontSizeSwitch />
         <!-- 全局刷新按钮 -->
         <el-button type="text" @click="refreshGlobal" class="refresh-btn" title="刷新页面">
           <el-icon>
@@ -44,7 +38,7 @@
             <el-icon>
               <User />
             </el-icon>
-            {{ userStore.employeeInfo.realname }}
+            {{ userStore.employeeInfo.name }}
             <el-icon class="el-icon--right">
               <ArrowDown />
             </el-icon>
@@ -158,6 +152,7 @@ import LayoutSwitch from '@/components/common/LayoutSwitch.vue'
 import ThemeSwitch from '@/components/common/ThemeSwitch.vue'
 // 字体大小切换组件
 import FontSizeSwitch from '@/components/common/FontSizeSwitch.vue'
+
 // 水印组件
 import Watermark from '@/components/common/Watermark.vue'
 // Element Plus 图标组件
@@ -169,7 +164,7 @@ import {
   PieChart,
   Edit,
   Finished,
-  Operation,
+
   Setting,
   Document,
   ArrowDown,     // 下拉箭头图标
@@ -179,15 +174,14 @@ import {
   Management,    // 管理图标
   Monitor,       // 监控图标
   Tools,         // 工具图标
-  DataLine,      // 数据图标
-  List,          // 列表图标
-  Switch         // 切换图标
+
+  List           // 列表图标
 } from '@element-plus/icons-vue'
 
 
-import { getInit, backSuperAdmin } from '@/api/auth'
+import { getInit } from '@/api/auth'
 import { initThemeFromUser, clearThemeState } from '@/utils/theme'
-import { startMsgPolling, stopMsgPolling } from '@/common/msg'
+
 
 const getInitData = async () => {
 
@@ -245,8 +239,7 @@ const showMobileMenu = ref(false)
 const routerViewKey = ref(0)
 // 页面刷新状态，记录每个页面的刷新次数
 const pageRefreshKeys = ref(new Map())
-// 消息轮询定时器ID
-const msgPollingId = ref(null)
+
 
 // 水印相关状态
 const watermarkText = computed(() => {
@@ -513,18 +506,7 @@ const handleLogout = () => {
   router.push('/login')
 }
 
-/**
- * 处理切回超级管理员
- * 从当前用户身份切换回超级管理员身份
- */
-const handleSwitchAdmin = async () => {
-  try {
-    await backSuperAdmin()
-    refreshGlobal();
-  } catch (error) {
-    console.error('切换超级管理员失败:', error)
-  }
-}
+
 
 
 
@@ -592,13 +574,33 @@ watch(
 }
 
 .logo {
-
   height: 45px;
   margin-right: 10px;
   display: flex;
   align-items: center;
   justify-content: center;
   border-radius: 8px;
+}
+
+.logo img {
+  max-height: 100%;
+  max-width: 100%;
+  object-fit: contain;
+}
+
+.logo-text {
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 600;
+  white-space: nowrap;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+  .logo-text {
+    font-size: 14px;
+  }
 }
 
 .header-right {

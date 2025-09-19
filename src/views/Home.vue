@@ -196,8 +196,7 @@ const notice = computed(() => {
     return userStore.notice || []
 })
 
-// 响应式数据
-const scrollbar = userStore.init_option?.config?.scrollbar
+
 
 // 弹窗相关
 const noticeDialogVisible = ref(false)

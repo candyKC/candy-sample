@@ -457,11 +457,11 @@ export const mockSystemConfig = {
   oss_domain: 'https://mock-bucket.oss-cn-beijing.aliyuncs.com',
   sms_channel: '1',
   sms_signname: 'Mock系统',
-  logo: '',
+  logo: '', // 留空以测试文本显示
   time_node: '2024-01-01',
-  system_name: 'Vue Mock Admin',
-  version: '1.0.0',
-  favicon: '',
+  system_name: 'Candy Sample',
+  version: '1.2.0',
+  favicon: '/favicon.svg',
   theme_color: '#409EFF'
 }
 

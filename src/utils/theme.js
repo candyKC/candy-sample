@@ -245,27 +245,7 @@ export function clearThemeState() {
   })
 }
 
-/**
- * 切换到下一个主题
- * @returns {string} 新的主题名称
- */
-export async function switchToNextTheme() {
-  const currentTheme = getCurrentTheme()
-  const themeValues = THEMES.map(theme => theme.value)
-  const currentIndex = themeValues.indexOf(currentTheme)
-  const nextIndex = (currentIndex + 1) % themeValues.length
-  const nextTheme = themeValues[nextIndex]
 
-  await setTheme(nextTheme)
-  return nextTheme
-}
-
-/**
- * 重置为默认主题（ID为8的sky主题）
- */
-export async function resetTheme() {
-  await setTheme(THEMES[7].value)
-}
 
 /**
  * 获取主题信息
@@ -360,58 +340,6 @@ export function getThemeId(themeName) {
   return theme ? theme.id : null
 }
 
-// 导出主题管理类
-export class ThemeManager {
-  constructor() {
-    this.currentTheme = getCurrentTheme()
-    this.listeners = []
-  }
 
-  // 设置主题
-  async setTheme(themeName) {
-    const success = await setTheme(themeName)
-    if (success) {
-      this.currentTheme = themeName
-      this.notifyListeners()
-      return true
-    }
-    return false
-  }
 
-  // 获取当前主题
-  getCurrentTheme() {
-    return this.currentTheme
-  }
 
-  // 添加监听器
-  addListener(callback) {
-    this.listeners.push(callback)
-    return () => {
-      const index = this.listeners.indexOf(callback)
-      if (index > -1) {
-        this.listeners.splice(index, 1)
-      }
-    }
-  }
-
-  // 通知监听器
-  notifyListeners() {
-    const themeInfo = THEME_MAP[this.currentTheme]
-    this.listeners.forEach(callback => {
-      try {
-        callback(this.currentTheme, themeInfo)
-      } catch (error) {
-        console.error('主题监听器执行失败:', error)
-      }
-    })
-  }
-
-  // 初始化
-  init() {
-    initTheme()
-    this.currentTheme = getCurrentTheme()
-  }
-}
-
-// 创建默认实例
-export const themeManager = new ThemeManager()

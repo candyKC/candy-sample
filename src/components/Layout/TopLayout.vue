@@ -3,8 +3,9 @@
     <!-- 顶部导航栏 -->
     <el-header class="header">
       <div class="header-left">
-        <div class="logo" v-if="userStore.init_option?.config?.logo">
-          <img :src="userStore.init_option?.config?.logo" alt="Logo">
+        <div class="logo">
+          <img v-if="userStore.init_option?.config?.logo" :src="userStore.init_option?.config?.logo" alt="Logo">
+          <span v-else class="logo-text">通用管理系统</span>
         </div>
 
         <!-- 顶部菜单 -->
@@ -53,18 +54,12 @@
       </div>
 
       <div class="header-right">
-        <el-button type="primary" size="small" title="切回管理员" @click="handleSwitchAdmin"
-          v-if="userStore.init_option.old_eid">
-          <el-icon>
-            <Switch />
-          </el-icon>
-          切回管理员
-        </el-button>
-
         <!-- 布局切换按钮 -->
         <LayoutSwitch />
         <!-- 主题切换按钮 -->
         <ThemeSwitch />
+        <!-- 字体大小切换按钮 -->
+        <FontSizeSwitch />
         <!-- 全局刷新按钮 -->
         <el-button type="text" @click="refreshGlobal" class="refresh-btn" title="刷新页面">
           <el-icon>
@@ -112,7 +107,7 @@
 </template>
 
 <script setup>
-import { ref, computed, watch, provide, onMounted, onUnmounted } from 'vue'
+import { ref, computed, watch, provide, onMounted } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { ElMessage } from 'element-plus'
 import { useTabsStore } from '@/stores/tabs'
@@ -122,6 +117,7 @@ import { forceSetupDynamicRoutes, clearDynamicRoutes } from '@/utils/dynamicRout
 import TabsView from './TabsView.vue'
 import ThemeSwitch from '@/components/common/ThemeSwitch.vue'
 import LayoutSwitch from '@/components/common/LayoutSwitch.vue'
+import FontSizeSwitch from '@/components/common/FontSizeSwitch.vue'
 import Watermark from '@/components/common/Watermark.vue'
 import {
   Odometer,
@@ -142,13 +138,11 @@ import {
   Monitor,       // 监控图标
   Tools,         // 工具图标
   DataLine,      // 数据图标
-  List,          // 列表图标
-  Switch         // 切换图标
+  List           // 列表图标
 } from '@element-plus/icons-vue'
 
-import { getInit, backSuperAdmin } from '@/api/auth'
+import { getInit } from '@/api/auth'
 import { initThemeFromUser, clearThemeState } from '@/utils/theme'
-import { startMsgPolling, stopMsgPolling } from '@/common/msg'
 
 // 获取状态管理实例
 const route = useRoute()
@@ -160,7 +154,7 @@ const layoutStore = useLayoutStore()
 // 响应式状态
 const routerViewKey = ref(0)
 const pageRefreshKeys = ref(new Map())
-const msgPollingId = ref(null)
+
 
 // 水印相关
 const watermarkText = computed(() => {
@@ -291,15 +285,7 @@ const handleLogout = () => {
   router.push('/login')
 }
 
-// 处理切回管理员
-const handleSwitchAdmin = async () => {
-  try {
-    await backSuperAdmin()
-    refreshGlobal()
-  } catch (error) {
-    console.error('切换超级管理员失败:', error)
-  }
-}
+
 
 // 提供刷新方法
 provide('refreshPage', refreshPage)
@@ -307,13 +293,6 @@ provide('refreshPage', refreshPage)
 // 生命周期
 onMounted(() => {
   getInitData()
-  msgPollingId.value = startMsgPolling()
-})
-
-onUnmounted(() => {
-  if (msgPollingId.value) {
-    stopMsgPolling(msgPollingId.value)
-  }
 })
 
 // 监听路由变化
@@ -379,6 +358,21 @@ watch(
   max-height: 100%;
   max-width: 120px;
   object-fit: contain;
+}
+
+.logo-text {
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 600;
+  white-space: nowrap;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+  .logo-text {
+    font-size: 14px;
+  }
 }
 
 .menu-container {

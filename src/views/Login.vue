@@ -11,6 +11,10 @@
     <div class="login-form-container">
       <div class="login-form">
         <div class="form-header">
+          <div class="system-title">
+            <img v-if="userStore.init_option?.config?.logo" :src="userStore.init_option?.config?.logo" alt="Logo" class="login-logo">
+            <h1 v-else class="system-name">通用管理系统</h1>
+          </div>
           <h2>用户登录</h2>
         </div>
 
@@ -96,8 +100,8 @@ const loadConfig = async () => {
     const response = await getConfig()
     const data = response.data
     config.value = data.config || {}
-    localStorage.setItem('company_name', data.config?.company_name)
-    window.document.title = `登录 - ${data.config?.company_name}`
+   // localStorage.setItem('company_name', data.config?.company_name)
+    window.document.title = `登录 - `
   } catch (error) {
     console.error('获取配置信息失败:', error)
     ElMessage.error('获取配置信息失败，请刷新页面重试')
@@ -275,6 +279,24 @@ onMounted(() => {
 .form-header {
   text-align: center;
   margin-bottom: 40px;
+}
+
+.system-title {
+  margin-bottom: 20px;
+}
+
+.login-logo {
+  max-height: 60px;
+  max-width: 200px;
+  object-fit: contain;
+}
+
+.system-name {
+  color: #409EFF;
+  font-size: 24px;
+  font-weight: 700;
+  margin: 0;
+  text-shadow: 0 2px 4px rgba(64, 158, 255, 0.2);
 }
 
 .form-header h2 {

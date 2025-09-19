@@ -2,7 +2,7 @@
   <div class="font-size-switch">
     <!-- 字体大小调整按钮 -->
     <el-dropdown @command="handleFontSizeChange" trigger="click" placement="bottom-end">
-      <el-button type="text" class="font-size-btn" title="调整字体大小">
+      <el-button type="text" class="font-size-btn hidden-mobile" title="调整字体大小">
         <el-icon class="font-size-icon">
           <Document />
         </el-icon>
@@ -91,8 +91,8 @@ onUnmounted(() => {
   display: flex;
   align-items: center;
   gap: 4px;
-  color: var(--theme-header-text-color, #ffffff);
-  font-size: var(--font-size-medium);
+  color: #ffffff !important;
+  font-size: 14px;
   padding: 8px 12px;
   border-radius: 4px;
   transition: all 0.3s ease;
@@ -163,27 +163,24 @@ onUnmounted(() => {
   color: #ffffff;
 }
 
-.font-size-item.active .size-label,
-.font-size-item.active .size-value {
-  color: #ffffff;
-}
-
 .size-label {
   font-weight: 500;
-  color: var(--theme-text-primary);
-  transition: color 0.3s ease;
+  flex: 1;
 }
 
 .size-value {
   font-size: var(--font-size-small);
   color: var(--theme-text-secondary);
-  transition: color 0.3s ease;
+  margin-left: 8px;
+}
+
+.font-size-item.active .size-value {
+  color: rgba(255, 255, 255, 0.8);
 }
 
 .size-check {
+  margin-left: 8px;
   color: #ffffff;
-  font-size: 14px;
-  font-weight: bold;
 }
 
 /* 滚动条样式 */
@@ -193,10 +190,11 @@ onUnmounted(() => {
 
 .font-size-list::-webkit-scrollbar-track {
   background: var(--theme-bg-secondary);
+  border-radius: 2px;
 }
 
 .font-size-list::-webkit-scrollbar-thumb {
-  background: var(--theme-border-dark);
+  background: var(--theme-border-light);
   border-radius: 2px;
 }
 
