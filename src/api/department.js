@@ -77,28 +77,6 @@ export const departmentApi = {
   },
 
   /**
-   * 切换员工状态
-   * @param {string} id - 员工ID
-   * @param {string} field - 字段名称
-   * @param {string} value - 新值
-   * @returns {Promise} 切换结果
-   */
-  toggleStaffStatus(data) {
-    return post('api/employee/set_field', data)
-  },
-
-  /**
-   * 设置员工离职时间
-   * @param {string} id - 员工ID
-   * @param {string} leave_time - 离职时间
-   * @returns {Promise} 设置结果
-   */
-  set_leave(data) {
-    return post('api/Employee/set_leave', data)
-  },
-
-
-  /**
    * 重置员工密码
    * @param {string} id - 员工ID
    * @returns {Promise} 重置结果
@@ -117,86 +95,12 @@ export const departmentApi = {
   },
 
   /**
-   * 文件上传
-   * @param {FormData} formData - 文件数据
-   * @returns {Promise} 上传结果
-   */
-  uploadFile(formData) {
-    return post('api/common/upload', formData
-)
-  },
-
-
-  /**
    * 获取设置负责人列表
    * @param {string} id - 员工ID
    * @returns {Promise} 切换结果
    */
   get_sub_department_employee(did) {
     return post('api/Common/get_sub_department_employee', { did })
-  },
-
-  /**
-   * 开启员工状态
-   * @param {Object} data - 员工数据
-   * @returns {Promise} 操作结果
-   */
-  employee_open_status(data) {
-    return post('api/Employee/open_status', data)
-  },
-
-  /**
-   * 关闭员工状态
-   * @param {Object} data - 员工数据
-   * @returns {Promise} 操作结果
-   */
-  employee_close_status(data) {
-    return post('api/Employee/close_status', data)
-  },
-
-  /**
-   * 获取团队列表
-   * @param {Object} data - 搜索条件
-   * @returns {Promise} 团队列表数据
-   */
-  teamList(data) {
-    return post('api/Employee/team_list', data)
-  },
-
-  /**
-   * 设置定向媒体
-   * @param {Object} data - 定向媒体数据
-   * @returns {Promise} 设置结果
-   */
-  set_direct(data) {
-    return post('api/Employee/set_direct', data)
-  },
-
-  /**
-   * 获取定向媒体配置
-   * @param {Object} data - 员工ID
-   * @returns {Promise} 定向媒体配置
-   */
-  get_direct(data) {
-    return post('api/Employee/get_direct', data)
-  },
-
-  /**
-   * 批量状态操作
-   * @param {Object} data - 批量操作数据
-   * @returns {Promise} 操作结果
-   */
-  statusAll(data) {
-    return post('api/Employee/status_all', data)
-  },
-
-  /**
-   * 清除设备号
-   * @param {Object} data - 员工ID
-   * @returns {Promise} 清除结果
-   */
-  clearDeviceNumber(data) {
-    return post('api/Employee/clear_device_number', data)
   },
 
   /**

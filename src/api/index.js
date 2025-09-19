@@ -15,15 +15,4 @@ export const getConfig = () => {
   })
 }
 
-/**
- * 提交来访登记
- * @param {Object} data - 来访信息
- * @param {string} data.name - 访客姓名
- * @param {string} data.mobile - 访客手机号
- * @param {string} data.type - 来访事由
- * @param {string} data.kefu_tel - 接待经理手机
- * @returns {Promise} 提交结果
- */
-export const submitVisit = (data) => {
-  return post('api/index/visit', data)
-}
+

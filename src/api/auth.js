@@ -67,16 +67,6 @@ export const getTeamYjMsg = () => {
 }
 
 /**
- * 开启用户受理状态
- * @param {Object} data - 包含用户ID的数据
- * @param {string} data.id - 用户ID
- * @returns {Promise} 切换结果
- */
-export const openUserStatus = (data) => {
-  return post('api/Common/open_status', data)
-}
-
-/**
  * 验证身份证号码
  * @param {Object} data - 身份证验证数据
  * @param {string} data.id_card - 身份证号码
@@ -84,14 +74,4 @@ export const openUserStatus = (data) => {
  */
 export const checkIdCard = (data) => {
   return post('api/Common/check_id_card', data)
-}
-
-/**
- * 关闭用户受理状态
- * @param {Object} data - 包含用户ID的数据
- * @param {string} data.id - 用户ID
- * @returns {Promise} 切换结果
- */
-export const closeUserStatus = (data) => {
-  return post('api/Common/close_status', data)
 }
