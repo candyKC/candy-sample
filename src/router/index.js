@@ -44,6 +44,7 @@ const router = createRouter({
       name: 'LayoutContainer',
       component: LayoutContainer, // 使用布局容器组件
       children: [
+
         {
           // 首页页面 - 系统首页（保留作为默认首页）
           path: 'index',

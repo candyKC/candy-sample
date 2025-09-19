@@ -142,14 +142,15 @@ const handleLogin = async () => {
     localStorage.setItem('login_pwd', loginForm.pwd)
 
     // 从Mock响应中获取所有数据
-    const { employee_info, func_list, menu_list, init_option } = response.data || {}
+    const { employee_info, func_list, menu_list, init_option, notice } = response.data || {}
 
     // 使用 Pinia 保存用户信息
     userStore.setUserInfo({
       employee_info,    // 员工信息
       func_list,        // 功能列表
       menu_list,        // 菜单列表
-      init_option       // 初始化选项
+      init_option,      // 初始化选项
+      notice            // 公告数据
     })
 
     // 设置动态路由

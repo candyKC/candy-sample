@@ -105,12 +105,14 @@ export const useUserStore = defineStore('user', () => {
     funcList.value = info.func_list || []
     menuList.value = info.menu_list || []
     init_option.value = info.init_option || {}
+    notice.value = info.notice || mockUserInfo.notice || []
 
     // 批量保存到 localStorage
     saveToStorage('employeeInfo', employeeInfo.value)
     saveToStorage('funcList', funcList.value)
     saveToStorage('menuList', menuList.value)
     saveToStorage('init_option', init_option.value)
+    saveToStorage('notice', notice.value)
   }
 
   /**
@@ -122,6 +124,7 @@ export const useUserStore = defineStore('user', () => {
     funcList.value = []
     menuList.value = []
     init_option.value = {}
+    notice.value = []
     c1.value = 0
     c2.value = 0
     status.value = '0'
@@ -141,12 +144,17 @@ export const useUserStore = defineStore('user', () => {
       const storedMenuList = loadFromStorage('menuList', null)
       const storedInitOption = loadFromStorage('init_option', null)
 
+
       if (storedEmployeeInfo && storedFuncList && storedMenuList && storedInitOption) {
         // 使用存储的数据
         employeeInfo.value = storedEmployeeInfo
         funcList.value = storedFuncList
         menuList.value = storedMenuList
         init_option.value = storedInitOption
+        // 总是使用Mock数据中的notice，确保数据是最新的
+        notice.value = mockUserInfo.notice
+        // 重新保存notice数据
+        saveToStorage('notice', notice.value)
       } else {
         // 使用Mock数据
         employeeInfo.value = mockUserInfo.employee_info
@@ -169,6 +177,7 @@ export const useUserStore = defineStore('user', () => {
       funcList.value = mockUserInfo.func_list
       menuList.value = mockUserInfo.menu_list
       init_option.value = mockUserInfo.init_option
+      notice.value = mockUserInfo.notice
     }
   }
 

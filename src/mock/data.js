@@ -154,13 +154,7 @@ export const mockUserInfo = {
     system_name: 'Vue Mock Admin',
     version: '1.0.0',
     copyright: '© 2024 Mock Company',
-    // 系统配置
-    config: {
-      scrollbar: true,
-      rank_show: '1', // 是否显示排行榜
-      upload_max_size: 10,
-      session_timeout: 30
-    },
+ 
     common_option: {
       // 部门选项数据（树形结构）
       depart_option: [
