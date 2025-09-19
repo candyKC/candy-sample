@@ -1,5 +1,12 @@
 # Candy Sample - Vue 3 管理系统
 
+<div align="center">
+
+[![在线预览](https://img.shields.io/badge/🌐_在线预览-demo.joker.icu-blue?style=for-the-badge&logo=internet-explorer&logoColor=white)](https://demo.joker.icu/)
+[![Gitee仓库](https://img.shields.io/badge/📦_Gitee仓库-candy--sample-red?style=for-the-badge&logo=gitee&logoColor=white)](https://gitee.com/candy_7/candy-sample)
+
+</div>
+
 一个基于 Vue 3 + Element Plus 的现代化管理系统模板，提供完整的后台管理解决方案。
 
 ## ✨ 特性
