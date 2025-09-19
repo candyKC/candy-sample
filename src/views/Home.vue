@@ -123,11 +123,6 @@ const userStore = useUserStore()
 // 用户信息
 const info = computed(() => userStore.employeeInfo)
 
-// 滚动公告文字
-const scrollbar = computed(() => {
-    return userStore.init_option?.config?.scrollbar || '欢迎使用系统！'
-})
-
 // 公告信息
 const notice = computed(() => {
     return userStore.notice || []
@@ -175,13 +170,7 @@ const handleViewNotice = (item) => {
     margin-bottom: 15px;
 }
 
-/* 滚动公告样式 */
-marquee {
-    font-size: var(--font-size-base);
-    line-height: 1.5;
-    color: #e74c3c;
-    font-weight: 500;
-}
+
 
 /* 卡片通用样式美化 */
 .el-card {
